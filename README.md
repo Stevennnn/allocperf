@@ -28,17 +28,17 @@ Options — the switches are independent and may be combined:
 
 | Trace directory | CSV rows | peak_allocated (GiB) | peak_reserved (GiB) | Description |
 |---|---|---|---|---|
-| `deepseek_moe` | 343105 | 30.0553 | 30.1641 | DeepSeek-V2-lite architecture (MLA + 64 routed experts top-6 + 2 shared, layers reduced from 27 to 12), 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{512..1024}, mbs=1, 6 steps |
-| `llama3b_dyn` | 142835 | 48.4804 | 52.4082 | Llama-3.2-3B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=2, 10 steps |
-| `llama3b_dyn_hi` | 143283 | 52.2597 | 56.2559 | Llama-3.2-3B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..6144}, mbs=3 (high-pressure), 10 steps |
-| `llama8b_dyn` | 177248 | 38.3900 | 38.4258 | Llama-3-8B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{1024,1536,2048,2560,3072,3584,4096}, mbs=1, 10 steps |
-| `llama8b_dyn_hi` | 144128 | 40.7822 | 42.6816 | Llama-3-8B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq, mbs=2 (high-pressure), 8 steps |
-| `llama8b_static` | 178916 | 38.3900 | 38.4219 | Llama-3-8B, 2-GPU FSDP2 + per-layer fully_shard, bf16, AdamW, activation checkpointing, static seq=4096, mbs=1, 10 steps |
-| `qwen1_5b_dyn` | 143283 | 42.7125 | 45.3125 | Qwen2.5-1.5B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=2, 10 steps |
-| `qwen1_5b_dyn_hi` | 142835 | 59.7536 | 62.0645 | Qwen2.5-1.5B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=3 (high-pressure), 10 steps |
-| `qwen7b_dyn` | 160242 | 36.6408 | 36.6699 | Qwen2.5-7B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{512..4096}, mbs=1, 10 steps |
-| `qwen7b_static` | 162096 | 36.6408 | 36.6660 | Qwen2.5-7B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, static seq=4096, mbs=1, 10 steps |
-| `kimik3` | 1462551 | 42.7217 | 48.5781 | **kimiK3 real production run** (8 GPUs, rank0, all streams), 10 steps. **All sizes uniformly scaled by 0.75**: peak reserved drops from 60.80 GiB to 48.58 GiB. The two columns are measured from replaying the scaled CSV. This directory contains only this one CSV |
+| `deepseek_moe` | 5570697 | 30.0553 | 30.1641 | DeepSeek-V2-lite architecture (MLA + 64 routed experts top-6 + 2 shared, layers reduced from 27 to 12), 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{512..1024}, mbs=1, 100 steps |
+| `llama3b_dyn` | 1421483 | 48.4804 | 52.4082 | Llama-3.2-3B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=2, 100 steps |
+| `llama3b_dyn_hi` | 1425963 | 52.2597 | 56.2559 | Llama-3.2-3B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..6144}, mbs=3 (high-pressure), 100 steps |
+| `llama8b_dyn` | 1759376 | 38.3900 | 38.4258 | Llama-3-8B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{1024,1536,2048,2560,3072,3584,4096}, mbs=1, 100 steps |
+| `llama8b_dyn_hi` | 1784792 | 40.7822 | 42.6816 | Llama-3-8B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq, mbs=2 (high-pressure), 100 steps |
+| `llama8b_static` | 1776056 | 38.3900 | 38.4219 | Llama-3-8B, 2-GPU FSDP2 + per-layer fully_shard, bf16, AdamW, activation checkpointing, static seq=4096, mbs=1, 100 steps |
+| `qwen1_5b_dyn` | 1423695 | 42.7125 | 45.3125 | Qwen2.5-1.5B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=2, 100 steps |
+| `qwen1_5b_dyn_hi` | 1419215 | 59.7536 | 62.0645 | Qwen2.5-1.5B, single GPU, bf16, AdamW, activation checkpointing, dynamic seq∈{1024..8192}, mbs=3 (high-pressure), 100 steps |
+| `qwen7b_dyn` | 1587156 | 36.6408 | 36.6699 | Qwen2.5-7B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, dynamic seq∈{512..4096}, mbs=1, 100 steps |
+| `qwen7b_static` | 1605696 | 36.6408 | 36.6660 | Qwen2.5-7B, 2-GPU FSDP2, bf16, AdamW, activation checkpointing, static seq=4096, mbs=1, 100 steps |
+| `kimik3` | 14557686 | 42.7262 | 49.1484 | **kimiK3 real production run** (8 GPUs, rank0, all streams), 100 steps. **All sizes uniformly scaled by 0.75**: peak reserved drops from 60.80 GiB to 49.15 GiB. The two columns are measured from replaying the scaled CSV. This directory contains only this one CSV |
 
 Where the two columns come from: for the 10 locally-run models they are
 measured values from the **original training run** (replay reproduces
